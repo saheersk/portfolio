@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Muhammed Saheerkhan — Backend Engineer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:       #0d1117;
+      --surface:  #161b22;
+      --border:   #21262d;
+      --muted:    #484f58;
+      --dim:      #8b949e;
+      --text:     #c9d1d9;
+      --bright:   #e6edf3;
+      --green:    #3fb950;
+      --blue:     #58a6ff;
+      --orange:   #f0883e;
+      --merged:   #a371f7;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 14px;
+      line-height: 1.7;
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 60px 24px 120px;
+    }
+
+    /* ── Header ── */
+    header { margin-bottom: 56px; }
+
+    .name {
+      font-size: 26px;
+      font-weight: 600;
+      color: var(--bright);
+      letter-spacing: -0.5px;
+    }
+
+    .title {
+      color: var(--green);
+      font-size: 13px;
+      margin-top: 4px;
+    }
+
+    .meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      margin-top: 20px;
+    }
+
+    .meta a {
+      color: var(--dim);
+      text-decoration: none;
+      font-size: 13px;
+      transition: color 0.15s;
+    }
+    .meta a:hover { color: var(--blue); }
+
+    .meta a::before { content: attr(data-icon) " "; }
+
+    .summary {
+      margin-top: 24px;
+      color: var(--text);
+      max-width: 660px;
+      border-left: 2px solid var(--green);
+      padding-left: 14px;
+      font-size: 13.5px;
+    }
+
+    /* ── Section ── */
+    section { margin-bottom: 52px; }
+
+    .section-label {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 20px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    /* ── Experience ── */
+    .job { margin-bottom: 32px; }
+    .job:last-child { margin-bottom: 0; }
+
+    .job-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .job-company {
+      color: var(--bright);
+      font-weight: 600;
+      font-size: 14px;
+    }
+
+    .job-role {
+      color: var(--dim);
+      font-size: 12px;
+      margin-top: 2px;
+    }
+
+    .job-period {
+      color: var(--muted);
+      font-size: 12px;
+      white-space: nowrap;
+    }
+
+    .bullets {
+      margin-top: 10px;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .bullets li {
+      color: var(--text);
+      font-size: 13px;
+      padding-left: 16px;
+      position: relative;
+    }
+
+    .bullets li::before {
+      content: "›";
+      color: var(--muted);
+      position: absolute;
+      left: 0;
+    }
+
+    .stat {
+      color: var(--green);
+      font-weight: 500;
+    }
+
+    /* ── Open Source ── */
+    .oss-repo {
+      margin-bottom: 10px;
+      font-size: 12px;
+      color: var(--dim);
+    }
+
+    .oss-repo a {
+      color: var(--blue);
+      text-decoration: none;
+    }
+    .oss-repo a:hover { text-decoration: underline; }
+
+    .pr-list { display: flex; flex-direction: column; gap: 10px; }
+
+    .pr {
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      align-items: start;
+      gap: 10px;
+      padding: 12px 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      text-decoration: none;
+      transition: border-color 0.15s;
+    }
+    .pr:hover { border-color: var(--muted); }
+
+    .pr-badge {
+      font-size: 10px;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 20px;
+      white-space: nowrap;
+      margin-top: 2px;
+    }
+
+    .badge-merged {
+      background: rgba(163, 113, 247, 0.15);
+      color: var(--merged);
+      border: 1px solid rgba(163, 113, 247, 0.3);
+    }
+
+    .badge-open {
+      background: rgba(63, 185, 80, 0.1);
+      color: var(--green);
+      border: 1px solid rgba(63, 185, 80, 0.25);
+    }
+
+    .pr-body { min-width: 0; }
+
+    .pr-title {
+      color: var(--bright);
+      font-size: 13px;
+      font-weight: 500;
+      line-height: 1.4;
+    }
+
+    .pr-desc {
+      color: var(--dim);
+      font-size: 12px;
+      margin-top: 3px;
+      line-height: 1.5;
+    }
+
+    .pr-num {
+      color: var(--muted);
+      font-size: 11px;
+      white-space: nowrap;
+      margin-top: 2px;
+    }
+
+    /* ── Projects ── */
+    .project { margin-bottom: 28px; }
+    .project:last-child { margin-bottom: 0; }
+
+    .project-header {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .project-name {
+      color: var(--bright);
+      font-weight: 600;
+      font-size: 14px;
+    }
+
+    .project-link {
+      color: var(--blue);
+      font-size: 11px;
+      text-decoration: none;
+    }
+    .project-link:hover { text-decoration: underline; }
+
+    .project-tag {
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    /* ── Skills ── */
+    .skill-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .skill-row {
+      display: grid;
+      grid-template-columns: 160px 1fr;
+      gap: 12px;
+      font-size: 13px;
+    }
+
+    .skill-category { color: var(--dim); }
+
+    .skill-values { color: var(--text); }
+
+    /* ── Footer ── */
+    footer {
+      margin-top: 60px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    @media (max-width: 540px) {
+      body { padding: 36px 16px 80px; }
+      .skill-row { grid-template-columns: 1fr; gap: 2px; }
+      .pr { grid-template-columns: auto 1fr; }
+      .pr-num { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── Header ─────────────────────────────────── -->
+<header>
+  <div class="name">Muhammed Saheerkhan</div>
+  <div class="title">Backend Engineer</div>
+
+  <nav class="meta">
+    <a href="mailto:saheersk46@gmail.com" data-icon="✉">saheersk46@gmail.com</a>
+    <a href="https://github.com/saheersk" target="_blank" data-icon="⌥">github.com/saheersk</a>
+    <a href="https://linkedin.com/in/muhammedsaheerkhan" target="_blank" data-icon="↗">linkedin</a>
+  </nav>
+
+  <p class="summary">
+    2+ years building distributed, production-grade systems with Python, Node.js, Redis, and message queues.
+    Architected a marketing automation module processing <span class="stat">100K+ leads</span>, improving delivery rates from
+    <span class="stat">50% → 80%</span> using BullMQ, Redis, and async pipelines.
+  </p>
+</header>
+
+<!-- ── Open Source ─────────────────────────────── -->
+<section>
+  <div class="section-label">Open Source</div>
+
+  <div class="oss-repo">
+    <a href="https://github.com/allenhutchison/obsidian-gemini" target="_blank">allenhutchison/obsidian-gemini</a>
+    — Gemini AI integration for Obsidian
+  </div>
+
+  <div class="pr-list">
+
+    <a class="pr" href="https://github.com/allenhutchison/obsidian-gemini/pull/637" target="_blank">
+      <span class="pr-badge badge-merged">merged</span>
+      <div class="pr-body">
+        <div class="pr-title">Background Task Infrastructure</div>
+        <div class="pr-desc">BackgroundTaskManager with lifecycle events, unified status bar indicator, task modal, and path validation to prevent vault-escaping exploits. Fire-and-forget with cooperative cancellation.</div>
+      </div>
+      <div class="pr-num">#637</div>
+    </a>
+
+    <a class="pr" href="https://github.com/allenhutchison/obsidian-gemini/pull/651" target="_blank">
+      <span class="pr-badge badge-merged">merged</span>
+      <div class="pr-body">
+        <div class="pr-title">Background Tool Mode</div>
+        <div class="pr-desc">Fire-and-forget execution for DeepResearchTool and GenerateImageTool. Auto-generated output paths, live modal updates via task lifecycle event subscription, status bar fixes.</div>
+      </div>
+      <div class="pr-num">#651</div>
+    </a>
+
+    <a class="pr" href="https://github.com/allenhutchison/obsidian-gemini/pull/650" target="_blank">
+      <span class="pr-badge badge-open">open</span>
+      <div class="pr-body">
+        <div class="pr-title">Scheduled Task Engine</div>
+        <div class="pr-desc">ScheduledTaskManager with markdown storage, 60s tick scheduler, headless runner via AgentLoop abstraction. Removed 91 lines of duplication. Per-task model overrides, auto-pause on failure.</div>
+      </div>
+      <div class="pr-num">#650</div>
+    </a>
+
+    <a class="pr" href="https://github.com/allenhutchison/obsidian-gemini/pull/674" target="_blank">
+      <span class="pr-badge badge-open">open</span>
+      <div class="pr-body">
+        <div class="pr-title">Unified Activity Modal — Background Tasks + RAG</div>
+        <div class="pr-desc">Tabbed interface combining background tasks and RAG monitoring with nested sub-tabs. Debounced file search, ARIA accessibility, intelligent tab defaulting based on active work.</div>
+      </div>
+      <div class="pr-num">#674</div>
+    </a>
+
+  </div>
+</section>
+
+<!-- ── Experience ─────────────────────────────── -->
+<section>
+  <div class="section-label">Experience</div>
+
+  <div class="job">
+    <div class="job-header">
+      <div>
+        <div class="job-company">Bento Labs · Propflo (Real Estate CRM)</div>
+        <div class="job-role">SDE II — Backend Engineer</div>
+      </div>
+      <div class="job-period">Mar 2025 – Present</div>
+    </div>
+    <ul class="bullets">
+      <li>Owns the entire marketing automation module for <span class="stat">100K+ leads</span> — WhatsApp bulk messaging and Meta ad ingestion via event-driven architecture.</li>
+      <li>Engineered auto-retry logic within Meta rate limits; delivery rates <span class="stat">50% → 80%</span>.</li>
+      <li>Architected fault-tolerant pipelines with BullMQ + Redis — zero downtime under peak load.</li>
+      <li>Re-architected bulk upload pipelines with validation, deduplication, and horizontal scalability.</li>
+      <li>Multi-layer caching (Redis + in-memory) achieved <span class="stat">80%+ latency reduction</span> on critical endpoints.</li>
+    </ul>
+  </div>
+
+  <div class="job">
+    <div class="job-header">
+      <div>
+        <div class="job-company">Reap Studio</div>
+        <div class="job-role">Product Engineer</div>
+      </div>
+      <div class="job-period">Mar 2024 – Feb 2025</div>
+    </div>
+    <ul class="bullets">
+      <li>Built scalable FastAPI services from zero to production serving <span class="stat">10K+ daily requests</span>.</li>
+      <li>Reusable backend components (async pipelines, background jobs) cut API response times by <span class="stat">40%</span>.</li>
+      <li>CI/CD enhancements and containerised AWS deployments maintained <span class="stat">99.9% uptime</span>.</li>
+      <li>Automated data pipelines (pandas, NumPy) across 3+ workflows — saved <span class="stat">8+ hrs/week</span>.</li>
+      <li>Mentored 2 junior engineers; process automation improved team delivery speed by <span class="stat">20%</span>.</li>
+    </ul>
+  </div>
+
+  <div class="job">
+    <div class="job-header">
+      <div>
+        <div class="job-company">Tegain</div>
+        <div class="job-role">Contract Software Engineer</div>
+      </div>
+      <div class="job-period">Sep 2022 – Feb 2023</div>
+    </div>
+    <ul class="bullets">
+      <li>Delivered production React.js interfaces, reducing page load times by <span class="stat">30%</span>.</li>
+      <li>Integrated REST APIs with backend teams for consistent UI state management.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ── Projects ───────────────────────────────── -->
+<section>
+  <div class="section-label">Projects</div>
+
+  <div class="project">
+    <div class="project-header">
+      <span class="project-name">Code-Craft</span>
+      <span class="project-tag">LeetCode-style coding platform</span>
+      <a class="project-link" href="https://github.com/saheersk" target="_blank">github ↗</a>
+    </div>
+    <ul class="bullets">
+      <li>Contest system with Dockerised Python, JS, and C++ execution environments — runtime errors down <span class="stat">60%</span>.</li>
+      <li>Sandboxed multi-language evaluation increased grading efficiency by <span class="stat">50%</span>.</li>
+      <li>Celery async task processing: feedback delivery from <span class="stat">5s → under 2s</span> for 95% of submissions.</li>
+    </ul>
+  </div>
+
+  <div class="project">
+    <div class="project-header">
+      <span class="project-name">Trading App</span>
+      <span class="project-tag">Real-time WebSocket trading platform</span>
+      <a class="project-link" href="https://github.com/saheersk" target="_blank">github ↗</a>
+    </div>
+    <ul class="bullets">
+      <li>High-performance engine using WebSocket — <span class="stat">50ms</span> average latency for trade execution.</li>
+      <li>In-memory order book reduced trade tracking latency by <span class="stat">200ms</span>, improved accuracy by 15%.</li>
+      <li>Redis pub/sub broadcasting ensuring <span class="stat">99.99%</span> data consistency across clients.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ── Skills ─────────────────────────────────── -->
+<section>
+  <div class="section-label">Skills</div>
+  <div class="skill-grid">
+    <div class="skill-row">
+      <span class="skill-category">Languages</span>
+      <span class="skill-values">Python, TypeScript, JavaScript, SQL, C/C++</span>
+    </div>
+    <div class="skill-row">
+      <span class="skill-category">Backend</span>
+      <span class="skill-values">FastAPI, Django, Node.js, Express.js</span>
+    </div>
+    <div class="skill-row">
+      <span class="skill-category">Databases & Queues</span>
+      <span class="skill-values">PostgreSQL, MongoDB, Redis, BullMQ, Celery</span>
+    </div>
+    <div class="skill-row">
+      <span class="skill-category">Cloud & DevOps</span>
+      <span class="skill-values">AWS (EC2, S3, Lambda, RDS), Docker, Kubernetes, GitHub Actions</span>
+    </div>
+    <div class="skill-row">
+      <span class="skill-category">Architecture</span>
+      <span class="skill-values">Microservices, distributed systems, WebSockets, message queues, API rate limiting, pub/sub</span>
+    </div>
+  </div>
+</section>
+
+<!-- ── Footer ─────────────────────────────────── -->
+<footer>
+  <span>Muhammed Saheerkhan · saheersk46@gmail.com</span>
+</footer>
+
+</body>
+</html>
